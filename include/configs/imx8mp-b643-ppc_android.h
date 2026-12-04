@@ -19,13 +19,15 @@
 
 #define PANEL_ENV_SETTINGS \
 	"panelargs=" \
-		"if test $dtoverlay = dsi-tq101aj02; then " \
-			"setenv panel_rot 90; " \
-			"setenv panel_density 240; " \
-		"else " \
-			"setenv panel_rot 0; " \
-			"setenv panel_density 320; " \
-		"fi; " \
+		"setenv panel_rot 0; " \
+		"setenv panel_density 320; " \
+		"for o in ${dtoverlay}; do " \
+			"if test $o = dsi-tq101aj02 || " \
+			"test $o = imx8mp-b643-ppc-mipi-dsi-tq101aj02; then " \
+				"setenv panel_rot 90; " \
+				"setenv panel_density 240; " \
+			"fi; " \
+		"done; " \
 		"setenv bootargs ${bootargs} " \
 		"androidboot.lcd_density=${panel_density} " \
 		"androidboot.hwrotation=${panel_rot}; \0"
