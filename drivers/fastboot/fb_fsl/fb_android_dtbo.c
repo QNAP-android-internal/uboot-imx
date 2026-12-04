@@ -54,6 +54,8 @@ struct dtoverlay_alias {
 static const struct dtoverlay_alias dtoverlay_aliases[] = {
 #if defined(CONFIG_TARGET_IMX8MP_B643_PPC)
 	{ "dsi-tq101aj02", "imx8mp-b643-ppc-mipi-dsi-tq101aj02", 1 },
+	{ "uart-rs422", "imx8mp-b643-ppc-uart-rs422", 2 },
+	{ "uart-rs485", "imx8mp-b643-ppc-uart-rs485", 3 },
 #endif
 #if defined(CONFIG_TARGET_IMX95_B0787)
 	{ "ov5640", "imx95-smarc-ov5640", 1 },
